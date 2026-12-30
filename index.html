@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>ของขวัญปีใหม่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- พื้นหลังท้องฟ้าดาวและประกายแสง 4 แฉก (ใช้ร่วมทุกฉาก) -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ตัววัด safe-area สำหรับคำนวณกรอบปลอดภัยของปุ่ม NO -->
+  <div id="safeProbe" class="safe-probe" aria-hidden="true"></div>
+
+  <div class="app" id="app" data-phase="words">
+    <!-- ============================================================
+         ขั้นตอนที่ 1: ทีละ 1 หน้าต่อ 1 ประโยค
+         ============================================================ -->
+    <section class="step step-words active" id="stepWords" aria-label="เลื่อนอ่านข้อความทีละประโยค">
+      <div class="words-stage">
+        <p class="step-kicker">มีอะไรสักอย่างอยากบอก...</p>
+
+        <div class="sentence-viewport" aria-live="polite">
+          <p class="sentence scroll-reveal reveal-blur" id="sentenceText"></p>
+        </div>
+
+        <div class="words-nav" id="wordsNav">
+          <button id="prevSentence" class="words-nav-btn" type="button" aria-label="ประโยคก่อนหน้า">‹</button>
+          <span class="words-counter" id="sentenceCounter">1 / 5</span>
+          <button id="nextSentence" class="words-nav-btn" type="button" aria-label="ประโยคถัดไป">›</button>
+        </div>
+      </div>
+
+      <div class="step-dots" id="stepDots" aria-hidden="true"></div>
+
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span id="scrollHintLabel">Scroll or tap to continue</span>
+        <div class="mouse-icon"><span class="mouse-wheel"></span></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ขั้นตอนที่ 2: ขูดบัตรลุ้นข้อความลับ
+         ============================================================ -->
+    <section class="step step-scratch" id="stepScratch" aria-label="ขูดบัตรลุ้นข้อความลับ">
+      <div class="scratch-panel">
+        <p class="scratch-kicker">Scratch to reveal</p>
+
+        <div class="scratch-card" id="scratchCard">
+          <div class="scratch-secret">
+            <span class="secret-star" aria-hidden="true">✦</span>
+            <p class="secret-text" id="secretText">เธอเป็นคนพิเศษ</p>
+            <span class="secret-star" aria-hidden="true">✦</span>
+          </div>
+          <canvas
+            id="scratchCanvas"
+            class="scratch-canvas"
+            aria-label="ขูดบัตรเพื่อเผยข้อความลับ"
+          ></canvas>
+          <div class="scratch-burst" id="scratchBurst" aria-hidden="true"></div>
+        </div>
+
+        <p class="scratch-tip" id="scratchTip">ขูดเบาๆ แล้วจะเจอความลับนะ ♡</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ขั้นตอนที่ 3: ฉากขอเป็นแฟน (ช่อดอกกุหลาบเดิม)
+         ============================================================ -->
+    <section class="step step-ask" id="stepAsk" aria-label="ช่อดอกกุหลาบและคำขอเป็นแฟน">
+      <main class="page">
+        <section class="scene" aria-label="ช่อดอกกุหลาบและคำขอเป็นแฟน">
+          <!-- 1. ช่อดอกกุหลาบ 3D Pixel / Particle Sparkle Art -->
+          <div class="bouquet-wrap" id="bouquetWrap">
+            <div class="bouquet-aura" aria-hidden="true"></div>
+            <canvas
+              id="bouquetCanvas"
+              class="bouquet-canvas"
+              role="img"
+              aria-label="ช่อดอกกุหลาบสีแดงห่อกระดาษสีขาวเงินผูกโบว์ประกายแสง"
+            ></canvas>
+          </div>
+
+          <!-- 2. ข้อความ (จะแสดงหลังดอกไม้บานเต็มที่) -->
+          <div class="message-area" aria-live="polite">
+            <h1 id="loveMessage" class="love-message">
+              <span class="message-text">ขอตังหน่อย💖</span>
+            </h1>
+          </div>
+
+          <!-- 3. ปุ่ม YES และ 4. ปุ่ม NO (เรียงตามลำดับหลังข้อความ) -->
+          <div class="actions" id="actions">
+            <button id="yesBtn" class="btn btn-yes" type="button" aria-hidden="true" tabindex="-1">
+              <span class="btn-label">YES</span>
+            </button>
+            <button id="noBtn" class="btn btn-no" type="button" aria-hidden="true" tabindex="-1">
+              <span class="btn-label">NO</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <!-- เอฟเฟกต์วิบวับและหัวใจเมื่อกด YES -->
+  <div id="celebration" class="celebration" aria-hidden="true">
+    <canvas id="fxCanvas" class="fx-canvas"></canvas>
+    <div class="celebration-content">
+      <div class="celebration-heart">💖</div>
+      <p class="celebration-text">เย้ๆๆขอคุณค้าบบบ</p>
+      <p class="celebration-sub">กำลังเปิด LINE...</p>
+    </div>
+  </div>
+
+  <!-- เพลงพื้นหลัง: เพลงรัก - Three Man Down (อ้างอิง http://www.youtube.com/watch?v=CzsmdST83GE)
+       ใช้ไฟล์เสียงท้องถิ่น music.mp3 เพื่อไม่ให้มีกรอบวิดีโอ/โฆษณาบังหน้าจอ -->
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <button
+    id="musicToggle"
+    class="music-toggle is-off"
+    type="button"
+    aria-label="เปิดเพลง"
+    aria-pressed="false"
+    title="เปิด/ปิดเพลง"
+  >
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-state" aria-hidden="true">OFF</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
